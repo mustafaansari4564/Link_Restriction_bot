@@ -1,0 +1,12 @@
+# Never upload your .env file to GitHub!
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+env/
+.venv/
