@@ -99,39 +99,4 @@ async def on_message(message: discord.Message):
                 pass
 
 
-# ─────────────────────────────────────────
-#  ADMIN COMMANDS
-# ─────────────────────────────────────────
-
-@bot.command(name="allowrole")
-@commands.has_permissions(administrator=True)
-async def allow_role(ctx, role_id: int):
-    """Add a role ID to the allowed list. Usage: !allowrole 123456789"""
-    if role_id not in ALLOWED_ROLES:
-        ALLOWED_ROLES.append(role_id)
-        await ctx.send(f"✅ Role `{role_id}` can now post links.")
-    else:
-        await ctx.send(f"ℹ️ Role `{role_id}` is already allowed.")
-
-
-@bot.command(name="removerole")
-@commands.has_permissions(administrator=True)
-async def remove_role(ctx, role_id: int):
-    """Remove a role ID from the allowed list. Usage: !removerole 123456789"""
-    if role_id in ALLOWED_ROLES:
-        ALLOWED_ROLES.remove(role_id)
-        await ctx.send(f"✅ Role `{role_id}` can no longer post links.")
-    else:
-        await ctx.send(f"⚠️ Role `{role_id}` was not in the allowed list.")
-
-
-@bot.command(name="listroles")
-@commands.has_permissions(administrator=True)
-async def list_roles(ctx):
-    """Show all role IDs currently allowed to post links."""
-    roles = ", ".join(f"`{r}`" for r in ALLOWED_ROLES) if ALLOWED_ROLES else "None"
-    await ctx.send(f"🔓 Allowed role IDs: {roles}")
-
-
-# ─────────────────────────────────────────
 bot.run(BOT_TOKEN)
